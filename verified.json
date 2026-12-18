@@ -1,0 +1,93 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "FourEight": {
+      "sha256": "51061e0aa53f326d164c5448a3a0a064e5bc31eb2790d9b1d5360ec78ecb1c9c",
+      "bytes": 80048
+    },
+    "Dyadic": {
+      "sha256": "3c437ea49c50d255a5cdd359fafe51865083fa7fc6f842afe4dfe0b0778bfa16",
+      "bytes": 17362
+    }
+  },
+  "steps": [
+    {
+      "name": "FourEight",
+      "exit": 0,
+      "seconds": 28.386,
+      "messages": []
+    },
+    {
+      "name": "Dyadic",
+      "exit": 0,
+      "seconds": 18.707,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 17.91,
+      "messages": [
+        "'Four.product_q' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.equal_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.equal_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.one_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.one_odd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.unit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.two_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.Binary.at_three' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.to_table' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.exact_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.exact_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.exact_many' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.exact_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Four.exact_empty' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.algebra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.Unital.pentagon' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.Unital.find_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.integral8' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.mod_eight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.detects_integral' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Eight.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.full_polar' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.survive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.extract' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.lifted_wires' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.wire_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.common_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.energy' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.ac_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.xor_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.foldX_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.twice_product' depends on axioms: [propext]",
+        "'BitCost.low_bit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.truncated_norms' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BitCost.price_lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_four' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay FourEight",
+      "exit": 0,
+      "seconds": 23.297,
+      "messages": [
+        "replaying FourEight"
+      ]
+    },
+    {
+      "name": "replay Dyadic",
+      "exit": 0,
+      "seconds": 21.37,
+      "messages": [
+        "replaying Dyadic"
+      ]
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Composition \quad / \quad Two and three bits}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\cd}{\mathcal C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\wtf}{\operatorname{wt}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\Zf}{\Z/4\Z}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\trp}{^{\mathsf T}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Two and three bits of the composition problem}\\[9pt]
+{\large Exact multilinear lengths modulo four and an eight-residue Hurwitz test}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+
+\begin{abstract}
+For products of ordinary sums of squares we determine the minimum
+number of integral multilinear squares modulo four, in every format.
+The two largest widths almost suffice: at one exceptional residue, a
+third nontrivial block costs one extra square. At equal input and output
+width $D$, two blocks admit composition modulo eight exactly when
+$D\in\{1,2,4,8\}$. This makes three bits the least uniform dyadic test
+for the \emph{existence} of an integral identity in that format.
+The key in the second result is to polarize before losing a bit,
+then compare two parenthesizations over $\Zf$ without dividing by two.
+Both main results are formalized in Lean.
+\end{abstract}
+
+\section{What can be detected at small precision?}
+Write $Q_n(x)=\sum_{i=1}^n x_i^2$. For positive widths let
+$\sq_M(n_1,\ldots,n_k)$ be the least $r$ such that
+\[
+ \prod_{a=1}^k Q_{n_a}(x_a) \equiv \sum_{j=1}^r f_j(x_1,\ldots,x_k)^2
+             \pmod M
+\]
+on all integer inputs, with $f_j$ integral and linear in each block.
+The trivial expansion always exists. This condition is also equivalent
+to a coefficientwise congruence: evaluate each quadratic block on
+coordinate vectors and on sums of two distinct coordinate vectors and
+subtract the pure values. We count squares, not arbitrary products.
+
+\begin{thm}[Two bits]\label{four}
+If there are at least two blocks, place the largest two first, of widths
+$D\ge m$. Write $h$ for the assertion that some remaining width is
+at least two. Then
+\[
+ \sq_4(D,m,\ldots)=
+ \begin{cases}
+ D & m=1,\\
+ 2\lceil D/2\rceil & m=2,\\
+ D+2 & m=3,\ D\equiv 1\pmod4,\ \neg h,\\
+ 4\lceil D/4\rceil & \text{otherwise}.
+ \end{cases}
+\]
+One block costs its width; the empty product costs one.
+\end{thm}
+\clearpage
+
+\begin{thm}[Three bits]\label{eight}
+For $D\ge1$ the following are equivalent: there is a bilinear formula
+of length $D$ for $Q_D(x)Q_D(y)$ modulo eight; there is one over
+$\Z$ with exact equality; and $D\in\{1,2,4,8\}$.
+\end{thm}
+
+For example, at $D=12$ there is a length-twelve identity modulo four
+but none modulo eight, even if all the coefficients can change. The
+same holds at every multiple of four greater than eight. At widths
+$5,3$ one needs seven squares modulo four. At widths $5,3,2$ one needs
+eight. At widths $5,2,2$ six suffice. Thus the jump from two to three
+bits and the jump from two to three blocks are different phenomena.
+
+For Theorem~\ref{eight}, any larger precision divisible by eight gives
+the same existence test. Having any number $k\ge2$ of equal blocks does
+not change that test: specialize $k-2$ inputs to coordinate vectors
+in one direction, iterate a bilinear identity in the other. These are
+corollaries about existence, not about lifting a given solution.
+
+\paragraph{Context.}
+The numbers $1,2,4,8$ are classical in the Hurwitz problem
+\cite{westbury}. Our necessity argument is not a reduction to the
+real theorem: we start with a congruence, not an equation in characteristic
+zero. Nor can one directly invoke the classification of composition
+algebras with separable norm over rings \cite{petersson}. Modulo two
+our form is the square of a single linear functional. For $D>1$
+the polar form is zero and a nonzero vector is killed by the quadratic
+form as well. We will recover a nonsingular \emph{dot product} by
+working at one bit lower precision, rather than assuming a nonsingular
+polar form. Neither proof needs asymptotic tensor theory. For the
+different question of growth with width at fixed or varying precision,
+see the companion note \emph{How many squares survive at finite precision?}
+
+\section{A binary quadratic refinement}
+
+On $\FF^n$ define $b(x,y)=x\trp y$, $p(x)=b(x,x)$ and
+$q(x)=\wtf(x)\bmod 4$, where $\wtf$ counts nonzero coordinates.
+Let $w_n$ denote the all-ones vector. Then
+\[
+ q(x+y)=q(x)+q(y)+2b(x,y),\quad
+ p(x)=b(x,w_n)=q(x)\bmod 2 .
+\]
+Here $2b$ means the injection of additive groups $\FF\to\Zf$.
+An integer square modulo four depends only on parity. Consequently
+a formula modulo four is exactly a multilinear map over $\FF$
+to $\FF^r$ multiplying $q$: reduce all coefficients for one direction,
+and lift the values on tuples of basis vectors for the other.
+Length-one inputs can be deleted by specialization and restored by
+ordinary scalar multiplication.
+
+\clearpage
+
+\subsection*{Construction in every multiple of four}
+Suppose $4\mid r$ and choose a coordinate vector $e\in\FF^r$.
+Write $w=w_r$, $\alpha=p(x)$ and $\beta=p(y)$. Define
+\begin{equation}\label{star}
+ x*y=\alpha y+\beta x+\alpha\beta e+
+ (b(x,y)+\alpha\beta+\alpha b(e,y)+\beta b(e,x))w .
+\end{equation}
+This is bilinear. Adding $w$ complements the word and negates $q$.
+For even inputs the answer has $q=0$. With one odd input the even
+input's $q$ is preserved. For two odd inputs, $x+y+e$ has weight
+\[
+ q(x)+q(y)+1+2(b(x,y)+b(e,x)+b(e,y))\pmod4.
+\]
+Complementing an odd word changes its weight by two modulo four.
+The selected bit in \eqref{star} therefore gives
+$q(x)+q(y)-1=q(x)q(y)$. This construction can simply be iterated after
+padding with zeros.
+
+For $m=2$, pad the first input to even length and use ordinary complex
+multiplication on pairs of coordinates, with the same two-coordinate
+multiplier on all pairs. For the exceptional case in Theorem~\ref{four}
+split the first input as $(D-1)+1$. Use \eqref{star} for its first part
+and the three-coordinate second input, then multiply the same second
+input by the last scalar. Concatenation costs $D-1+3=D+2$.
+These constructions establish all upper bounds.
+
+\subsection*{Slices and their defects}
+For the converse fix all but the first two inputs at coordinate
+vectors. Each coordinate vector in the second block gives a slice
+$A:\FF^D\to\FF^r$. It preserves $q$, hence $b$ by polarization. In
+particular $A\trp A=I$ and $r\ge D$. For distinct slices $A,B$ the
+sum of their two coordinate vectors gives
+\[
+                  b(Ax,Bx)=0 \quad\text{for all }x .
+\]
+Call this the pair condition: $A\trp B$ is alternating, i.e., symmetric
+with zero diagonal. These conclusions use identities on vectors, not
+division by two in the residue ring.
+
+For each slice put $\delta_A=w_r+A w_D$. From $A\trp w_r=w_D$ and
+the pair condition one obtains
+\begin{align}
+ A\trp\delta_A&=0,& q(\delta_A)&=r-D\bmod4,\notag\\
+ A\trp\delta_B&=B\trp\delta_A,&
+ b(\delta_A,\delta_B)&=r\bmod2,&
+ b(Bw_D,\delta_A)&=D\bmod2. \label{defect}
+\end{align}
+For the $q$ identity use $w_r=Aw_D+\delta_A$, an orthogonal sum.
+The last line uses distinct slices. In particular, if $r=D$ then
+$\delta_A=0$ and two slices force $D$ even.
+
+\clearpage
+\section{Small codimensions}
+
+\begin{lem}[No extra coordinate]\label{same}
+Three pairwise compatible slices at $r=D$ imply $4\mid D$.
+\end{lem}
+\begin{proof}
+Use the inverse of the first slice to normalize the three to $I,S,T$.
+Then $S,T,ST$ are alternating, so $S,T$ commute, and both $S,T$
+preserve $q$. The symmetric matrix $H=(I+S)(I+T)$ has diagonal one.
+If $Hz=0$, then $0=z\trp Hz=p(z)$. Hence $w_D$ belongs to
+$(\ker H)^\perp=\operatorname{im} H$. But $q((I+S)x)=2q(x)$
+and likewise for $T$. Thus $q$ vanishes on the image of $H$,
+including $w_D$.
+\end{proof}
+
+\begin{lem}[Completing a slice]\label{comp}
+When $r-D=1$ or $2$, the orthogonal complement of $\operatorname{im} A$
+has an orthonormal basis each of whose vectors has $q=1$.
+\end{lem}
+\begin{proof}
+In codimension one take $\delta_A$. In codimension two
+$q(\delta_A)=2$ and $\delta_A\ne0$. On the complement the functional
+$b(-,\delta_A)$ is parity. It is nonzero by nondegeneracy, so choose
+an odd vector $u$ in the complement and put $v=u+\delta_A$. These
+are orthonormal. To show that both weights equal one modulo four,
+sum $2^{q(x)}$ over the ambient space in $\mathbb F_5$, where $2$ has
+order four. By standard coordinates and then by the orthogonal splitting,
+\[
+ 3^r=3^D(1+2^{q(u)})(1+2^{q(v)}).
+\]
+The three possible products for the two odd weights are $9,12,16$,
+distinct modulo five. Only $9$ works.
+\end{proof}
+Orthogonality alone would not justify a change of coordinates
+preserving $q$. This small finite sum is the extra check needed below.
+
+\begin{lem}[One extra coordinate]\label{one}
+With three slices and $r=D+1$, either $4\mid D$ or $4\mid D+1$.
+\end{lem}
+\begin{proof}
+If $D$ is odd, append $\delta_A$ to each $A$ as its last column.
+These are square $q$-isometries. The pair condition continues to
+hold since the cross terms cancel by \eqref{defect} and
+$b(\delta_A,\delta_B)=0$. Apply Lemma~\ref{same}.
+
+If $D$ is even, write another slice in coordinates adapted to $A$ as
+$B=(S;c\trp)$, meaning $Bx=ASx+\delta_A b(c,x)$.
+Then $S=A\trp B$ is alternating, $S^2=I+cc\trp$, and
+$p(c)=b(Bw_D,\delta_A)=0$. We have $Sw_D=w_D+c$: pair both sides
+with $x$ and use $p(Sx)=b(x,S^2x)$. Therefore $S^2w_D=w_D$
+gives $Sc=c$. But $S^3=S+cc\trp$ is alternating, since it is
+$S\trp SS$. Its diagonal forces $c=0$. The three slices thus fit
+inside the first one's image, and Lemma~\ref{same} applies.
+\end{proof}
+
+\clearpage
+\subsection*{The exceptional plane}
+Suppose now $D\equiv1\bmod4$, $r=D+2$, and take three slices $A,B,C$.
+Use Lemma~\ref{comp} to choose the two missing directions $u,v$ of $A$.
+Write
+\[
+ Bx=ASx+u\,b(c,x)+v\,b(d,x),\qquad S=A\trp B .
+\]
+The matrix $S$ is alternating and $S^2=I+cc\trp+dd\trp$.
+Exactly one of $c,d$ has odd weight by \eqref{defect} and
+$\delta_A=u+v$. Say it is $c$. We claim that $d=0$ and $Sc=0$.
+
+Indeed the parity calculation from Lemma~\ref{one} now gives
+$Sw_D=w_D+c+d$. Applying $S$ again shows $S(c+d)=d$.
+Alternation then gives $b(c,d)=0$, so $S^2(c+d)=d$, hence
+$Sd=d$ and $Sc=0$. Again $S^3=S+dd\trp$ is alternating, forcing
+$d=0$. Thus $B$ uses just one of the missing directions, and
+$\ker S=\langle c\rangle$.
+
+If $B,C$ use the same one, delete the unused direction. This
+preserves $q$ by Lemma~\ref{comp} and contradicts Lemma~\ref{one}.
+Thus they use different directions. Put $T=A\trp C$ with corresponding
+odd vector $c'$. The pair condition for $B,C$ makes $ST$ alternating,
+so $S,T$ commute. Hence $S$ preserves $\langle c'\rangle=\ker T$.
+An alternating matrix cannot fix an odd vector, so $Sc'=0$ and $c'=c$.
+
+In particular $S w_D=T w_D=w_D+c$. Substitution yields the crucial
+identity
+\begin{equation}\label{key}
+       (A+B+C)w_D=Aw_D+u+v=w_r .
+\end{equation}
+There cannot exist another dot-product isometry $G$ satisfying the pair
+condition with $A+B+C$: at $x=w_D$ the dot product would equal
+$p(Gw_D)=p(w_D)=1$. A fourth slice would give exactly such a $G$.
+So would a third nontrivial block: use the sum of the three selected
+coordinate vectors as middle input and replace the third block's
+coordinate vector by a different one. That middle input has odd weight,
+so the new map $G$ preserves the dot product by polarizing $q$ in the
+first block. The pair condition follows by adding the two third-block
+inputs. This accounts for the exceptional line of the formula.
+
+\paragraph{Conclusion.}
+The bound $r\ge D$ and the evenness constraint settle $m\le2$.
+For $m\ge3$ the preceding arguments exclude successively gaps zero,
+one and two whenever they would improve the displayed constructions.
+Indeed a gap of two needs to be excluded only for $D\equiv1\bmod4$.
+This proves Theorem~\ref{four}.
+
+\clearpage
+\section{The bit that detects the Hurwitz dimensions}
+
+We prove Theorem~\ref{eight}. The upper constructions at $1,2,4,8$ are
+ordinary scalar, complex, quaternion and octonion multiplication.
+The Lean file gives the four integral coefficient arrays and verifies
+the polynomial identities by ring arithmetic. Conversely, the reduction
+modulo four already rules out every other width up to eight by
+Theorem~\ref{four}. We show directly that $D>8$ is impossible.
+
+\subsection*{A unital similarity over a ring}
+Let $F$ be a putative bilinear formula modulo eight.
+Work from now on in $V=(\Zf)^D$ with the \emph{ordinary} dot product
+$\beta$ and $N(x)=\beta(x,x)$. Subtracting the two pure values from the value
+at a sum modulo eight, then cancelling a factor two over the integers,
+gives, modulo four,
+\begin{equation}\label{similar}
+ \beta(F(x,y),F(x,z))=N(x)\beta(y,z),\quad
+ \beta(F(y,x),F(z,x))=N(x)\beta(y,z).
+\end{equation}
+Here $F$ denotes the reduced map; every vector has an integral lift.
+Fix a coordinate vector $1$ and put $Ax=F(x,1)$, $By=F(1,y)$.
+Both are dot-product isometries, hence bijective in this finite square
+format. The product
+\[
+                  xy=A^{-1}F(x,B^{-1}Ay)
+\]
+has unit $1$ since $A1=B1$, and still satisfies \eqref{similar}.
+No associativity is assumed.
+
+Call $x$ pure if $\beta(x,1)=0$. For pure $x$ the left multiplication
+$L_x$ is skew-adjoint, by expanding $L_{1+x}$ in \eqref{similar}.
+For perpendicular pure $x,y$, expand $L_{x+y}$ instead to obtain
+\[
+                L_xL_y=-L_yL_x,\qquad xy=-yx .
+\]
+The second identity is obtained at the unit. Also $xy$ is pure, since
+$\beta(xy,1)=-\beta(y,x)$, and $xy$ is perpendicular to both $x$ and $y$
+by \eqref{similar}. If $x,y,z$ are pairwise perpendicular pure vectors
+and $xy$ is perpendicular to $z$, these facts give a sign change:
+\begin{equation}\label{twist}
+             (xy)z=-z(xy)=x(zy)=-x(yz).
+\end{equation}
+All signs here still live modulo four, not modulo two. This is why we
+started one bit higher.
+
+\clearpage
+\subsection*{Finding an orthogonal frame}
+We want pure vectors $a,b,c$ of norm one that are mutually perpendicular,
+with $c$ also perpendicular to $ab$. Over $\Zf$ one cannot simply
+postulate a vector of odd norm in a given nonzero complement.
+
+Fix a second coordinate vector $a$ and let $X=I+L_a$. Skew-adjointness
+and \eqref{similar} give
+\[
+                   \beta(Xv,Xw)=2\beta(v,w).
+\]
+Among the other coordinate vectors there must be distinct $b,t$ with
+$\beta(ab,t)$ even.
+Otherwise every column $Xb$, reduced modulo two, is zero at $1,a$
+and one everywhere else: $ab$ is perpendicular to $1,a,b$.
+Take three distinct such coordinate vectors $b,b',b''$.
+Both $X(b+b')$ and $X(b+b'')$ would be even, so their dot product
+would vanish modulo four. Yet it equals two. For the indicated pair set
+\[
+               \lambda=\beta(ab,t),\qquad c=t-\lambda(ab).
+\]
+Here $N(ab)=1$ and $\lambda^2=0$, so $N(c)=1$ and all desired
+orthogonalities hold.
+
+There exists $z$ perpendicular to all eight vectors
+\begin{equation}\label{frame}
+                1,\ a,\ b,\ c,\ ab,\ ac,\ bc,\ (ab)c
+\end{equation}
+such that $2z\ne0$. To see this, lift those eight rows to any integer
+matrix. It has a nonzero integral kernel vector because $D>8$.
+Divide that vector by two as long as all its entries are even, then
+reduce modulo four. This does not require a field argument over the
+residue ring or even independence of the eight rows.
+
+\subsection*{Two paths around the pentagon}
+Apply \eqref{twist} along the two paths between the extreme
+parenthesizations:
+\[
+\begin{aligned}
+ ((ab)c)z&=-(ab)(cz)=\phantom{-}a(b(cz)),\\
+ ((ab)c)z&=-(a(bc))z=a((bc)z)=-a(b(cz)).
+\end{aligned}
+\]
+For completeness, the extra perpendicularities beyond
+\eqref{frame} follow from skew-adjointness and anticommutation:
+$\beta(x,cz)=\beta(xc,z)$ for $x=a,b,ab$, and
+$\beta(a,bc)=\beta(ab,c)=0$.
+Also $a(bc)=-(ab)c$.
+
+Thus $L_aL_bL_c(2z)=0$. These are three injective similarities
+because their norms are one. This contradicts $2z\ne0$ and proves
+Theorem~\ref{eight}.
+
+\clearpage
+
+\section{Proof guide and scope}
+
+The accompanying file \code{FourEight.lean} needs only Mathlib.
+There is no generated table oracle. Small identities over two or four
+residues are evaluated in the kernel. The integral multiplication
+tables are checked symbolically. No classification theorem is imported
+as an extra axiom.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean name & What it checks\\
+\midrule
+\code{Four.product\_q} & Formula \eqref{star} in all multiples of four\\
+\code{Four.unit\_pair} & Finite phase sum and the two weights\\
+\code{Four.two\_forbidden} & Three slices forbid a compatible fourth map\\
+\code{Four.to\_table} & Integer arrays and the binary problem\\
+\code{Four.exact\_two}, \code{Four.exact\_square} & Exact two-block formula and diagonal case\\
+\code{Four.exact\_many} & Arbitrarily many blocks, including the exception\\
+\code{Four.exact\_one}, \code{Four.exact\_empty} & The two initial cases\\
+\midrule
+\code{Eight.algebra} & From an integer congruence to a unital similarity\\
+\code{Eight.Unital.find\_pair} & Existence of the even coordinate\\
+\code{Eight.avoid} & A primitive solution perpendicular to the rows\\
+\code{Eight.Unital.pentagon} & The incompatible signs\\
+\code{Eight.mod\_eight\_iff} & Exact list of possible widths\\
+\code{Eight.detects\_integral} & Equivalence with integral existence\\
+\code{Eight.sharp} & The infinite family separating four and eight\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For multiple blocks the input is a list of widths, with the largest
+two first. The predicate \code{Four.multi} expresses separate
+additivity over the integers, equivalently $\Z$-multilinearity.
+The norm congruence quantifies over \emph{all} integer inputs.
+The two-block statements instead quantify over explicit integer
+coefficient arrays. The statements do not assert a minimum modulo eight
+in general rectangular formats or solve the real problem in such
+formats. The equivalence for \emph{existence} in equal width says
+nothing about a prescribed coefficient array.
+
+\paragraph{Reproduction.}
+The release includes pinned versions, a verification script and
+transitive axiom reports. The mathematical manuscript and Lean code
+were developed with Codex (\code{gpt-6.3-astra}, persistent).
+This is a research draft for independent checking, not a claim of
+priority or peer review.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{westbury} B. W. Westbury,
+\href{https://math.ucr.edu/home/baez/Hurwitz.pdf}{\emph{Hurwitz' theorem}},
+especially Sections 1--2, for classical background.
+\bibitem{petersson} H. P. Petersson,
+\href{https://www.fernuni-hagen.de/mi/fakultaet/emeriti/docs/petersson/comp-alg-rings-atl-o7.pdf}{\emph{Composition algebras over commutative rings}}
+(2007), Definition 1.1, for the separability hypothesis.
+\end{thebibliography}
+\endgroup
+\end{document}

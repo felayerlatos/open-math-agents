@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Multilinear squares \quad / \quad A dyadic precision law}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries How many squares survive at finite precision?}\\[9pt]
+{\large A dyadic composition law from arithmetic tensor geometry}\\[10pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+
+\begin{abstract}
+How many multilinear squares express a product of $k$ sums of $N$ squares
+modulo $2^a$? For fixed $k$, the answer is
+$N^{\sqrt{\min(k,a-1)}+o(1)}$, uniformly in the precision $a\ge1$.
+The same exponent holds for sums of products. More generally, for
+arbitrary integral quadratic forms the answer is given by allocating
+$a-1$ bits among the Smith profiles of their polar matrices, subject
+to a simple obstruction to the existence of squares. We use the modular
+flat and shared-label theorems of \emph{Arithmetic tensor geometry} and
+the integral crossing theorem. The point is to divide only the total
+polarization, never the terms separately. An inverse construction keeps
+one cheap square and discards all products above the precision budget.
+\end{abstract}
+
+\section{A staircase instead of a single exponent}
+
+Let $x_1,\ldots,x_k$ be disjoint variable blocks of sizes $n_i\ge1$.
+A multilinear form here is homogeneous linear in each block, with no
+restriction on its coefficient array. For a product $F=\prod_i Q_i(x_i)$
+of integral homogeneous quadratic forms, write $\sos_a(F)$ and $\bfm_a(F)$
+for the minimum $r$ in the respective identities
+\[
+ F\equiv\sum_{j=1}^r f_j^2 \pmod {2^a},\qquad
+ F\equiv\sum_{j=1}^r f_j g_j \pmod {2^a}
+\]
+with integral multilinear forms. These are coefficientwise congruences,
+equivalently identities on all inputs in $\Z/2^a\Z$: on one quadratic
+block evaluate at basis vectors and pairs of distinct basis vectors
+added together, then subtract the two pure values. Iterate over blocks.
+This uses no division by two. Set the minimum to $+\infty$ if necessary.
+All logarithms are to base two.
+
+\begin{thm}\label{norm}
+Let $Q_i(x_i)=\sum_j x_{ij}^2$, $n_1\ge\cdots\ge n_k$, and
+$t=\min(k,a-1)$. As $N=\max(2,n_1)\to\infty$, for either minimum $r$,
+\[
+ \log r=\left(\sum_{i=1}^t(\log n_i)^2\right)^{1/2}
+          +o_k(\log N).
+\]
+Here $k\ge1$ is fixed. The error is uniform in $a$ and the block sizes.
+\end{thm}
+
+\clearpage
+For example, take three identical blocks of growing size $N$.
+The entries below are the limits of $\log r/\log N$.
+\[
+\begin{array}{c|cccc}
+ \text{coefficient ring} &\Z/2&\Z/4&\Z/8&\Z/16\ \text{or higher powers of two}\\ \hline
+ \text{exponent}&0&1&\sqrt2&\sqrt3
+\end{array}
+\]
+In particular a family of width $N^{1+o(1)}$ at precision two bits
+cannot be lifted to three bits for two or more equal growing blocks,
+even if \emph{all} coefficients may change. By contrast reduction to
+characteristic two alone sees a single square at every size.
+
+The proof builds on Sra's multiquadratic composition bounds
+\cite{sra}, the integral crossing construction \cite{euclidean}, and
+arithmetic tensor geometry \cite{arithmetic}. We invoke these preprints
+as mathematical inputs and specify the statements used below; we do
+not reprove their spectral or crossing theorems. The new issue here
+is mixed characteristic. In particular we do not reduce a putative
+sum of low-rank tensors term by term after dividing out powers of two.
+
+\subsection*{General forms: a precision allocation}
+Let $P_i$ be the integral polar matrix of $Q_i$, so that
+$x\tr P_i y=Q_i(x+y)-Q_i(x)-Q_i(y)$. Let $c_i$ be the minimum two-adic
+valuation of a coefficient of $Q_i$, with $v_2(0)=+\infty$. The same
+minimum is attained on integer inputs when finite, by the basis test
+above. Write $d_{ij}$ for the valuations of the Smith factors of $P_i$,
+including $+\infty$ for a zero factor. For integers $s\ge0$ put
+\[
+ r_i(s)=\#\{j:d_{ij}\le s\},\qquad L_i(s)=\log\max\{1,r_i(s)\}.
+\]
+If $\sum_i c_i\ge a$, the product is zero modulo $2^a$ and both
+lengths are zero. Otherwise define
+\[
+ B_a=\max_{\substack{s_i\in\Z,\ s_i\ge c_i\\\sum_i s_i\le a-1}}
+                 \left(\sum_i L_i(s_i)^2\right)^{1/2}.
+\]
+\begin{thm}\label{general}
+Suppose $\sum_i c_i<a$. For $N=\max(2,n_1,\ldots,n_k)$ and $k$ fixed,
+\[
+             \log\bfm_a(F)=B_a+o_k(\log N).
+\]
+The same holds for $\log\sos_a(F)$ provided $F\bmod2$ is a square
+(including zero). Otherwise no sum of multilinear squares exists.
+The errors are uniform in the coefficients, dimensions and precision.
+\end{thm}
+
+For ordinary sums of squares $P_i=2I$, so one bit is required to
+activate each block. This gives Theorem~\ref{norm} immediately.
+
+\clearpage
+\section{The price of an integral lift}
+
+Write $E(d)=\sum_{j=1}^d e_j\otimes e_j$. For dimensions $D_i\ge2$,
+$i=1,\ldots,h$, put $Y=\bigotimes_i E(D_i)$. A transversal cut chooses
+one end of each wire versus all remaining ends. Rank at a cut means
+ordinary matrix rank after this flattening. Put $\ell_i=\log D_i$,
+$S=\sum_i\ell_i$ and $A=(\sum_i\ell_i^2)^{1/2}$.
+
+\begin{lem}\label{price}
+Let $Z$ be an integral tensor with $Z\equiv Y\pmod 2$, and suppose
+over $\mathbb C$ that $Z$ is a sum of $m\ge1$ tensors, each of rank
+at most $R\ge1$ on its own transversal cut. Then
+\[
+ \log R\ \ge\ A-\sqrt{S\,\Delta_h\log m},\qquad
+ \Delta_h=\sqrt{2\pi}\,\mathbb E\max_{1\le i\le h}|g_i|,
+\]
+where the $g_i$ are independent standard normal variables.
+\end{lem}
+\begin{proof}
+Place wire $i$ at $\pm e_i$ in $\RR^h$. Theorems 5.8 and 8.1 of
+\cite{arithmetic} give $\pp_h(Z)\ge2S$ for the supremum of the ordinary
+complex prices on the whole flat. Indeed use radix two, no small error,
+denominator exponent zero and divisible error $Y-Z$ of precision one.
+The algebraic factors of an individual summand need not be integral.
+
+For a cut with signs $\sigma_i$, put $u=\sum_i\sigma_i\ell_i e_i/A$.
+Place the two rank factors at $\pm t u$ for $t\ge0$. Join them by a
+wire of size $R$ and send each terminal its index from the corresponding
+center. The price of every summand is at most
+\[
+ 2t\log R+2\sum_i\ell_i\sqrt{1-2t\ell_i/A+t^2}
+ \ \le\ 2t\log R+2S-2tA+t^2S.
+\]
+This uses $\sqrt{x}\le(1+x)/2$ for $x\ge0$. Wire prices, monotonicity
+under local maps, and the ordinary sum bound in \cite{arithmetic},
+Section~3, apply before taking the supremum. Only the common output
+points matter in the sum bound; its additive loss is $\Delta_h\log m$.
+Thus $2t(A-\log R)\le t^2 S+\Delta_h\log m$. Take
+$t=\max(0,A-\log R)/S$.
+\end{proof}
+
+No normalizations of the metric or logarithm vary between the comparison
+and the sum bound. In particular the upper estimate holds on every flat
+in the supremum. For bounded $h,m$ the loss is $O_h(\sqrt{\log N})$
+when all $D_i\le N$.
+
+\clearpage
+\section{The lower bound: do not divide individual terms}
+
+Fix a feasible allocation $s_i$. Call a block active when $D_i=r_i(s_i)\ge2$.
+For each inactive block substitute an integer vector where $Q_i$ has
+valuation $c_i$. Let $c$ be the product of these values; write
+$c=2^b u$ with $u$ odd. If no block is active, $r\ge1$ suffices.
+
+For each active block choose two lists of $D_i$ integer vectors,
+the columns of $X_i,Y_i$, with
+\[
+               X_i\tr P_i Y_i=2^{s_i} I_{D_i}\pmod {2^a}. \tag{1}
+\]
+Indeed, use independent row and column changes for Smith form. If a
+retained diagonal entry is $2^d v$ with $v$ odd and $d\le s_i$, multiply
+one side by $2^{s_i-d}$ and a modular inverse of $v$. The two lists do
+not have to agree.
+
+In each active variable take the difference
+\[
+ \mathcal D_i f(x,y)=f(x+y)-f(x)-f(y)
+\]
+with all other blocks fixed. These operations commute. Evaluate the
+result on the lists in (1). Applied to the left of an identity the answer
+is, modulo $2^a$, the wire tensor $Y$ of Lemma~\ref{price} multiplied by
+$u2^p$, where
+\[
+        p=b+\sum_{i\ {\rm active}} s_i \le\sum_i s_i<a.
+\]
+Now lift the forms on the right to integer polynomials and perform
+exactly the same operations \emph{over the integers}. Call the resulting
+tensor $T$. A product $f_jg_j$ contributes the sum over all ways of
+feeding one of each pair of vectors to $f_j$ and the other to $g_j$.
+Each orientation gives an outer product on that transversal cut. Group
+all $r$ terms with the same orientation: the group has rank at most $r$.
+
+Entrywise, $T=u2^pY+2^a H$ for an integral $H$. Consequently
+\[
+               Z=2^{-p}T\ \text{is integral and}\ Z\equiv Y\pmod 2.
+\]
+The rank bounds for the at most $2^k$ groups remain true over
+$\mathbb C$ after this scaling. The groups themselves may have
+denominators, so reducing them individually would not justify the
+argument. Lemma~\ref{price} now gives
+\[
+        \log r \ \ge\ \left(\sum_i L_i(s_i)^2\right)^{1/2}
+                         -O_k(\sqrt{\log N}).
+\]
+Maximizing proves the required lower bound for sums of products and
+hence for sums of squares. This is the step that uses the arithmetic
+comparison, not just the Euclidean formula for a product of wires.
+
+\clearpage
+\section{An integral upper-bound tool}
+
+\begin{lem}\label{fusion}
+Suppose each $B_i$ is an integral quadratic written as the sum of $D_i$
+products of integral linear forms, $1\le D_i\le N+1$. The product of
+the $B_i$ is a sum of $R$ products of two integral multilinear forms, with
+\[
+                 \log R \le \left(\sum_i(\log D_i)^2\right)^{1/2}
+                                      +o_k(\log N).
+\]
+\end{lem}
+\begin{proof}
+We recall why the construction in the ordinary composition problem
+works integrally, including for non-symmetric factors of the $B_i$.
+Start with independent wires of sizes $D_i$. By the shifted crossing
+theorem of \cite{euclidean} at zero shift, two independent wires of
+log sizes $nt+o(n),nv+o(n)$ may be replaced by a sum with two
+orientations. In each, a new wire of log size
+$n\sqrt{t^2+v^2}+o(n)$ connects two local factors. Each factor
+attaches to one end of each old wire. Both factorizations are integral.
+Iterate on the new wire and the next unused wire in each branch,
+postcomposing the integral maps already saved on the two ends. At
+termination each branch is factored across a transversal, with
+$2^{k-1}$ branches at most. Substitute the two lists of linear forms of
+$B_i$ at the two ends of wire $i$. A rank factorization of length $r$
+then yields $r$ products of multilinear forms. No divisions or square
+roots of coefficients occur.
+
+For the size convention in the crossing theorem, pass to any subsequence
+on which all $(\log D_i)/\log N$ converge. Zero limiting widths may be
+expanded at a cost $N^{o(1)}$. For positive widths take
+$n=\lceil\log N\rceil$ and at each fusion inflate the required limiting
+input widths by a fixed factor $1+\eps$ relative to the bounds at the
+previous step. Restrict larger input dimensions by coordinate selection,
+padding internal factors if necessary. With $k$ fixed the loss in the
+limiting norm is at most a factor $(1+\eps)^k$. Let $\eps$ tend to zero.
+A violating sequence for uniformity would have a convergent subsequence
+of normalized widths, a contradiction.
+\end{proof}
+
+For ordinary norms one can already finish. Write
+\[
+ Q_i=\left(\sum_j x_{ij}\right)^2+2B_i,\qquad
+ B_i=-\sum_{j<l}x_{ij}x_{il}.
+\]
+Expand the product. Terms using $a$ or more $B_i$ vanish. Each remaining
+term needs Lemma~\ref{fusion} on at most $a-1$ blocks since the other
+blocks give a single square. Each $B_i$ has length at most $n_i$ by
+grouping by $j$. To convert products back to squares see below.
+
+\clearpage
+\section{The general upper bound, uniformly in precision}
+
+We show that only logarithmically many precision levels are needed per
+block, even when $a$ is unbounded. Temporarily suppress $i$. Order the
+Smith valuations $d_j$ of $P$ increasingly. Use as coordinates the
+right change of basis in an integral Smith decomposition. In these
+coordinates column $j$ of the symmetric polar matrix is divisible by
+$2^{d_j}$ (a column at $+\infty$ is zero). Indeed the unimodular
+change on the left preserves divisibility. This coordinate change is
+reversible over the integers.
+
+For $c\le v<a$, let $R_v$ be the restriction of $Q$ to the first $r(v)$
+coordinates, plus one correction:
+\[
+ R_v(x)=Q(x_1,\ldots,x_{r(v)},0,\ldots,0)
+       +2^v\left(\sum_{\substack{j>r(v)\\2^{-v}[x_j^2]Q\ {\rm odd}}} x_j\right)^2.
+\]
+Every omitted cross coefficient is divisible by $2^{v+1}$.
+Every omitted diagonal coefficient is divisible by $2^v$ since the
+polar diagonal was doubled. Thus $R_v\equiv Q\bmod 2^{v+1}$. The
+correction uses only coordinates with $d_j=v+1$.
+Put $R_{c-1}=0$, consistent with $2^c\mid Q$.
+
+Partition the integer interval $[c,a-1]$ into maximal subintervals
+$[u,v]$ of constant $\lfloor\log(1+r(s))\rfloor$. There are at most
+$1+\lfloor\log(1+n_i)\rfloor$ of them. For such a subinterval write
+\[
+ R_v-R_{u-1}=2^u B_{u,v}.
+\]
+This is coefficientwise exact. The preceding correction, if any,
+uses only the first $r(v)$ coordinates, since its Smith valuation is $u$.
+It follows that $B_{u,v}$ is a quadratic in those coordinates plus
+a multiple of one square. It has an integral expression as a sum of
+at most $1+r(v)$ products of linear forms, by collecting terms in
+triangular order. Moreover $1+r(v)<2(1+r(u))$.
+
+Restore the indices $i$ and telescope. Expanding $F$ modulo $2^a$
+now uses at most $(1+\log(1+N))^k$ terms, each of the form
+\[
+        2^{\sum_i u_i}\prod_i B_{i,u_i,v_i}.
+\]
+Terms with $\sum_i u_i\ge a$ drop out. For each remaining term the costs
+$u_i$ form a feasible allocation. Its log widths in Lemma~\ref{fusion}
+are at most $L_i(u_i)+2$. The triangle inequality therefore gives a
+log cost at most $B_a+O(\sqrt k)+o_k(\log N)$ per term. Summing adds
+only $O_k(\log\log(2N))$ to the log cost.
+
+\clearpage
+\subsection*{Which products admit squares?}
+Necessity of the square condition modulo two follows from Frobenius.
+For sufficiency, every term with a positive cost $\sum_i u_i$ can be
+converted to signed integral squares using
+\[
+                   2fg=(f+g)^2-f^2-g^2.
+\]
+Any residual integer factor can be absorbed into one argument
+\emph{before} this identity. A negative square is a sum of at most four
+squares modulo $2^a$, since $2^a-1$ is a sum of four integer squares by
+Lagrange's theorem. Thus the multiplicative overhead is bounded
+independently of $a$.
+
+A zero-cost term requires $c_i=0$ for every block. The mod-two product
+is then nonzero, and if it is a square each individual factor is a
+square: specialize the other blocks to values one modulo two. Hence
+$r_i(0)=0$ for each $i$. The interval starting at zero has $r_i(v_i)=0$;
+its only summand is a square from the correction with $v_i=0$
+(the primitive form takes an odd value, so $r_i(1)>0$). The
+zero-cost term is already a single square. This completes the proof
+of Theorem~\ref{general}.
+
+\section{Checks and consequences}
+\paragraph{A finite optimum at two bits.}
+For norms and $a=2$ the exact square length is $D=\max n_i$ when
+$D$ is a power of two. Freeze all but a largest block at a coordinate
+vector. Evaluating at basis vectors and their pairwise sums shows the
+matrix of coefficients has orthonormal columns modulo two, so $r\ge D$.
+For the upper bound pad all blocks to the group $G=(\Z/2)^m$ of order
+$D$. For two integer arrays set $C_s=\sum_i x_i y_{s+i}$ and
+$A_x(d)=\sum_i x_i x_{i+d}$. Reindexing gives
+\[
+           \sum_s C_s^2=\sum_d A_x(d)A_y(d).
+\]
+Each factor on the right is even when $d\ne0$ (pair $i$ with $i+d$).
+Only $d=0$ remains modulo four. Iterate this bilinear convolution.
+For arbitrary $D$ padding to the next such order gives $D\le r<2D$.
+
+\paragraph{Where the bits go.}
+For two identical blocks
+$Q=\sum_{j=1}^{M}x_j^2+2\sum_{j=1}^{M^2}y_j^2$, the Smith valuations
+are $1$ and $2$ with multiplicities $M$ and $M^2$. The exponent in
+base $M$ at $a=1,2,3,4,5$ is respectively $0,1,2,\sqrt5,\sqrt8$.
+At $a=3$ spending both available bits on \emph{one} block beats
+splitting them. A rule based only on the number of variables, or
+only on the reduction modulo two, misses this transition.
+
+\clearpage
+\subsection*{An exact integral version}
+Suppose the integral product $F$ is nonzero. Write $\rho_i$ for the
+rational rank of $P_i$. For products over $\Z$, and for \emph{signed}
+squares over $\Z$ when $F$ is a square modulo two, the log length is
+\[
+              \left(\sum_i(\log\rho_i)^2\right)^{1/2}+o_k(\log N).
+\]
+Indeed, use a precision larger than the sum of the last finite Smith
+valuations plus one. The budget permits every rank for the lower bound.
+For the upper bound take the last endpoint $v$ in each block at least
+its last finite valuation. The omitted columns are zero, so $R_v=Q$
+exactly, and the precision can be chosen so all combinations of
+nonzero layers are retained. Stop before replacing negative squares
+by positive squares. The mod-two obstruction still applies to signed
+squares. This does not give a short ordinary real sum of squares.
+
+For ordinary (unsigned) squares over the two-adic integers the same
+conclusion holds under the same condition for integral inputs:
+$-1$ is a sum of four squares in $\mathbb Z_2$. Indeed the four-square
+solutions modulo each power of two give nested nonempty closed subsets
+of the compact space $\mathbb Z_2^4$. Reduction gives the lower bound.
+
+\subsection*{What is checked}
+The file \texttt{Dyadic.lean} checks the mixed finite difference
+on arbitrary products of multilinear forms, the integral division of
+the full sum, and the rank decomposition of the resulting lift for
+norms (\texttt{BitCost.common\_matrix}). It also checks the elementary
+finite loss estimate given the price inequalities, precision truncation
+for norms, the modulo-four convolution, and the matrix lower bound
+for a single block. It \emph{does not} formalize the external preprints,
+the Smith filtration argument, or either asymptotic theorem in full.
+The proof of those statements is the paper argument above, invoking
+the stated external inputs. Codex (\texttt{gpt-6.3-astra}, persistent)
+was used for research, literature search, compilation, code and writing.
+This draft is for independent assessment; no priority or peer review
+is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{arithmetic} OpenAI, \href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}} (Dec.\ 2026), \S3 and Theorems 5.8, 8.1. In particular the comparison is for a flat of \emph{arbitrary} fixed dimension.
+\bibitem{euclidean} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors} (Nov.\ 2026), \href{https://github.com/openai/math/blob/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/build/curvature.tex#L14-L40}{shifted crossing, zero shift}, based on the integral construction of Khoruzhii.
+\bibitem{sra} S. Sra, \href{https://hexagonmath.org/pdf/2611.01066v1}{\emph{Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds}}, Hexagon 2611.01066v1 (2026). For related fusion constructions see also \href{https://lemmata.iol.berlin/energy-shell-crossings/}{\emph{Exact-energy crossing decompositions and balanced fusion}}.
+\end{thebibliography}
+\endgroup
+\end{document}

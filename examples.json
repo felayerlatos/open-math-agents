@@ -1,0 +1,289 @@
+{
+  "meaning": "bounds are for B_a squared, not exact finite lengths",
+  "rank_example_M": 64,
+  "staircase_rank_M_or_M_squared": [
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        0,
+        0
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "B_approx": 0.0
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        11141460353568422474092118016,
+        11141460353568422474092118016
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          64
+        ]
+      ],
+      "B_approx": 6.0
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        44565841414273689896368472064,
+        44565841414273689896368472064
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4096
+        ]
+      ],
+      "B_approx": 12.0
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        55707301767842112370460590080,
+        55707301767842112370460590080
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          1,
+          64
+        ],
+        [
+          2,
+          4096
+        ]
+      ],
+      "B_approx": 13.416407864998689
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        89131682828547379792736944128,
+        89131682828547379792736944128
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          2,
+          4096
+        ],
+        [
+          2,
+          4096
+        ]
+      ],
+      "B_approx": 16.970562748477107
+    }
+  ],
+  "paper_rank_M_or_M_squared_plus_M": [
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        0,
+        0
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "B_approx": 0.0
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        11141460353568422474092118016,
+        11141460353568422474092118016
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          64
+        ]
+      ],
+      "B_approx": 6.0
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        44732136323557705545312828025,
+        44732136323558128544775350416
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          4160
+        ]
+      ],
+      "B_approx": 12.022367813028438
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        55873596677126128019404946041,
+        55873596677126551018867468432
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          1,
+          64
+        ],
+        [
+          2,
+          4160
+        ]
+      ],
+      "B_approx": 13.436417968779551
+    },
+    {
+      "zero": false,
+      "squares_exist": true,
+      "numerator_bounds": [
+        89464272647115411090625656050,
+        89464272647116257089550700832
+      ],
+      "denominator": 309485009821345068724781056,
+      "allocation_and_ranks": [
+        [
+          2,
+          4160
+        ],
+        [
+          2,
+          4160
+        ]
+      ],
+      "B_approx": 17.002195613022536
+    }
+  ],
+  "mod_four": [
+    {
+      "dimensions": [],
+      "length": 1,
+      "entries": 1,
+      "basis_tests": 1
+    },
+    {
+      "dimensions": [
+        1,
+        1
+      ],
+      "length": 1,
+      "entries": 1,
+      "basis_tests": 1
+    },
+    {
+      "dimensions": [
+        2,
+        5,
+        2
+      ],
+      "length": 6,
+      "entries": 20,
+      "basis_tests": 135
+    },
+    {
+      "dimensions": [
+        5,
+        3
+      ],
+      "length": 7,
+      "entries": 15,
+      "basis_tests": 90
+    },
+    {
+      "dimensions": [
+        5,
+        3,
+        2
+      ],
+      "length": 8,
+      "entries": 30,
+      "basis_tests": 270
+    },
+    {
+      "dimensions": [
+        3,
+        1,
+        5
+      ],
+      "length": 7,
+      "entries": 15,
+      "basis_tests": 90
+    },
+    {
+      "dimensions": [
+        12,
+        12
+      ],
+      "length": 12,
+      "entries": 144,
+      "basis_tests": 6084
+    }
+  ],
+  "nonsquare_example": {
+    "zero": false,
+    "squares_exist": false,
+    "numerator_bounds": [
+      309485009821345068724781056,
+      309485009821345068724781056
+    ],
+    "denominator": 309485009821345068724781056,
+    "allocation_and_ranks": [
+      [
+        0,
+        2
+      ]
+    ],
+    "B_approx": 1.0
+  }
+}
