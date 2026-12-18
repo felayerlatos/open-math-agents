@@ -1,0 +1,59 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "Rectangular": {
+      "sha256": "09dc5b95f7261cc9ca896733892d23cf05e5a4dcf2bf2bb8c5e6f248b5a6fd1d",
+      "bytes": 91549
+    }
+  },
+  "steps": [
+    {
+      "name": "Rectangular",
+      "exit": 0,
+      "seconds": 29.656,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 16.591,
+      "messages": [
+        "'Rectangular.slice_gram' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.support' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Hilbert.regular' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Hilbert.Complex.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Hilbert.first_flag' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Binary.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Exterior.square_D' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Exterior.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.index_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.matrix_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.three_bits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.all_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.Border.one_more' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.extra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.extra_multiples' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.hurwitz_radon' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.hurwitz_radon_extra' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Rectangular.main' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'audit_integral' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "replay Rectangular",
+      "exit": 0,
+      "seconds": 23.778,
+      "messages": [
+        "replaying Rectangular"
+      ]
+    }
+  ],
+  "ok": true
+}

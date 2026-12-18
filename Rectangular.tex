@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsfonts,amsthm,amssymb,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{12475E}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\sos}{\operatorname{Sq}}
+\newcommand{\bfm}{\operatorname{Pr}}
+\newcommand{\tr}{^{\mathrm T}}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\lgm}{\log_2}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Composition \quad / \quad The rectangular test}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\cd}{\mathcal C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\wtf}{\operatorname{wt}}
+\newcommand{\sq}{\operatorname{sq}}
+\newcommand{\Zf}{\Z/4\Z}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\trp}{^{\mathrm T}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Hh}{\mathrm H}
+\newcommand{\Aa}{\mathrm A}
+\newcommand{\Uu}{\mathrm U}
+\newcommand{\Tt}{\mathrm Z}
+\newcommand{\HomS}{\mathop{\rm Hilb}\nolimits}
+\newcommand{\Img}{\mathop{\rm im}\nolimits}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\orth}{\mathbin\perp}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Three bits detect the Hurwitz--Radon limit}\\[7pt]
+{\large Signed matrix systems modulo four and rectangular composition}\\[11pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+
+\begin{abstract}
+For integral bilinear composition of ordinary sums of squares, testing
+modulo eight already gives the exact Hurwitz--Radon bound when the
+output length is one input length. We also settle the case of one
+extra coordinate. More generally, arbitrary prescribed signs for the
+squares and pairwise commutators of invertible matrices impose the
+same dimension divisibility modulo four as for integral signed
+permutation matrices. The proof reduces a degree-one operator modulo
+two, but uses its square one bit higher. Its homology is supported on a
+binary quadric. Evaluating a Hilbert numerator at $-1$ recovers the
+full real divisibility, including the bit lost by passing to a
+splitting field. A second proof uses a finite graded Clifford module.
+The two output lengths and their exact tests are formalized in Lean.
+\end{abstract}
+
+\section{The tests}
+For $D,m,n>0$ write $[D,m,n]_M$ if there are $n$ bilinear forms
+with integer coefficients satisfying
+\[
+ \sum_{k=1}^n f_k(x,y)^2\equiv
+       \left(\sum_{i=1}^{D} x_i^2\right)
+       \left(\sum_{j=1}^{m} y_j^2\right)\pmod{M}
+\]
+for all integral inputs. Write $[D,m,n]_{\Z}$ for exact equality.
+Write $D=2^{4a+b}u$ with $u$ odd and $0\le b<4$, and set
+$\rho(D)=8a+2^b$.
+\begin{thm}\label{main}
+The following are equivalent:
+\[
+ [D,m,D]_8,\qquad m\le\rho(D),\qquad [D,m,D]_{\Z}.
+\]
+Moreover $[D,m,D+1]_8$ holds if and only if
+$m\le \rho(2\lceil D/2\rceil)$, again equivalent to integral existence.
+Both statements hold with 8 replaced by any positive multiple of 8.
+\end{thm}
+This is an \emph{existence} test and does not lift a given array.
+For example, at $D=16$ nine coordinates fit but ten do not; at
+$D=12$ the limit is four. The testing precision does not depend on the width.
+\clearpage
+
+\paragraph{Relation to earlier results.}
+Hurwitz and Radon give the familiar number $\rho$ in the classical
+real square-output problem \cite{hurwitz,radon}. We give an independent
+derivation of the relevant integral constructions below. The
+characteristic-not-two obstruction of Dugger and Isaksen
+\cite{di} uses algebraic $K$-theory of deleted quadrics. Here the
+coefficient ring has zero divisors and reducing the norm modulo two
+alone leaves only a square of a linear form. The quadric we use is
+obtained from the missing bit. We use elementary graded modules, not
+an assertion that a matrix over a residue ring has a characteristic-zero
+lift. Results on regular quadratic forms over fields of
+characteristic two, such as Elduque's \cite{el}, concern a different
+setting as well: our residue form is totally singular.
+
+This note extends the equal-width conclusion of \cite{fe}. The test
+really uses the third bit: e.g.\ in dimensions $[12,12,12]$ a
+solution modulo four exists by the two-bit construction there.
+The asymptotic estimates of \cite{dy} concern \emph{growing output
+length}; neither those estimates nor the geometric preprints used
+there prove the finite result here.
+
+\paragraph{A more general dimension theorem.}
+Fix $s_i,b_{ij}\in\F$ for $1\le i\le r$, $1\le i<j\le r$, and set
+\[
+ q(t)=\sum_i s_i t_i^2+\sum_{i<j} b_{ij}t_it_j .
+\]
+Let $w$ be the maximum dimension of a vector subspace of $\F^r$
+on which $q$ vanishes. All dimensions and isotropic subspaces here
+are over $\F$ itself, not an algebraic closure.
+\begin{thm}\label{signs}
+On a free module of rank $D$ over $\Z/4\Z$ there exist matrices with
+\begin{equation}\label{rels}
+ J_i^2=(-1)^{s_i}I,\qquad
+ J_iJ_j=(-1)^{b_{ij}}J_jJ_i\quad(i<j)
+\end{equation}
+if and only if $2^{r-w}\mid D$. Whenever this divisibility holds,
+integral signed permutation matrices of that size already suffice.
+No adjoint condition is imposed for necessity.
+\end{thm}
+There is a computational shortcut in the theorem. Given a sign table,
+one need not search matrices. Split a quadratic form over a two-element
+field and count the planes and the remaining anisotropic dimension.
+The proof also tells how to build a witness over $\Z$.
+
+\section{Recovering the bit lost by reduction}
+Let $S=\F[t_1,\ldots,t_r]$ with variables of degree one. Use the
+same variable names over $\Z/4\Z$. Put
+\[
+ B=\sum_i t_i(J_i-I),\qquad d=B\bmod 2\quad\text{on }S^D.
+\]
+The reduced matrices commute and their differences from the identity
+square to zero. Thus $d^2=0$. For $B^2$, every coefficient is even,
+so $B^2=2C$ defines $\bar C$ unambiguously modulo two.
+\begin{lem}\label{bit}
+The graded $S$-module $H=\ker d/\Img d$ is annihilated by $q^2$.
+If all $s_i=b_{ij}=1$, it is annihilated by $q$.
+\end{lem}
+\begin{proof}
+Write $N_i=\bar J_i-I$. The coefficient of $t_i^2$ in $\bar C$
+is $s_i I+N_i$. The mixed coefficient at $i<j$ is $N_iN_j$ if
+$b_{ij}=0$, and $I+N_i+N_j$ otherwise. These are obtained by
+expanding $B^2$ before dividing by two. In characteristic two these
+coefficients commute and their squares are $s_i I,b_{ij}I$,
+respectively. Hence $\bar C^2=q^2 I$. In the all-one case,
+$\bar C=qI+(\sum_i t_i)d$.
+
+If $dv=0$, lift $v$ to $\widetilde v$ and write
+$B\widetilde v=2u$. Then $2C\widetilde v=2Bu$ gives
+$\bar C v=d\bar u$. Since $\bar C$ commutes with $d$, it acts by
+zero on $H$. This proves both assertions.
+\end{proof}
+
+For any finitely generated graded $S$-module $M$ bounded below put
+\[
+ P_M(z)=(1-z)^r \HomS_M(z),\qquad
+ \HomS_M(z)=\sum_j(\dim_{\F}M_j)z^j.
+\]
+This is an integral Laurent polynomial by the graded syzygy theorem
+\cite[Theorem 5.4.7]{boehm}. It is additive in exact sequences and
+a shift only changes its value at $-1$ by a sign.
+Set $I_d=\Img d$ with its grading as a submodule. The kernel has
+series $\HomS_H+\HomS_{I_d}$ and the quotient of $S^D$ by the
+kernel has series $z^{-1}\HomS_{I_d}$. Thus
+\begin{equation}\label{index}
+ D=P_H(z)+(1+z^{-1})P_{I_d}(z),\qquad D=P_H(-1).
+\end{equation}
+It is the \emph{numerator}, not a possibly divergent series, that
+is evaluated.
+
+\section{The Hilbert numerator of a binary quadric}
+Use the notation
+\[
+ \Hh=xy,\qquad \Aa=x^2+xy+y^2,\qquad
+ \Uu=x^2,\qquad \Tt=0\text{ on a single coordinate}.
+\]
+Split $q$ as $h$ hyperbolic planes $\Hh$, one of $0,\Uu,\Aa$
+on $e=0,1,2$ variables, and $l$ zero variables. Such a presentation
+always exists: if a singular vector $u$ is outside the radical of
+the polar form, choose $v$ pairing to one and replace it by
+$v+q(v)u$. This splits off $\Hh$. Any singular vector in the radical
+splits off a zero variable. A form with no nonzero zero has dimension
+at most two: on three independent vectors the individual and pair
+values would all be one, forcing the value on their sum to be zero.
+The remaining anisotropic forms are just the two displayed above.
+In particular $w\ge h+l$. We do not need uniqueness of the splitting.
+
+\begin{lem}\label{hil}
+If $q^a M=0$ for some $a>0$, then $2^{h+e}$ divides $P_M(-1)$.
+\end{lem}
+\begin{proof}
+Filter by the powers of $q$, reducing to $qM=0$. Zero variables may
+be removed at any stage. Indeed, for a variable $t$ not appearing
+in $q$, the exact kernel and cokernel sequence for multiplication by
+$t$ gives
+\[
+ P_M^S=P_{M/tM}^{S'}-zP_{(0:_M t)}^{S'},
+\]
+where $S'$ omits $t$. Both modules on the right are finitely
+generated over $S'$ and satisfy the same relation.
+
+Suppose next that $q=xy+q'$ contains a hyperbolic plane. Put
+$R=S/(q)$. First, if $M$ is killed by a power of $x$, filter by $x$.
+Each piece is a module over $S/(x)$ annihilated by $q'$. Returning
+from the polynomial ring on the remaining variables to $S$ multiplies
+the numerator by $1-z$. The variable $y$ is now a zero variable.
+Induction therefore supplies $2^{h-1+e}$, and the factor $1-z$
+gives the missing two.
+
+Here is why these pieces suffice. Inverting $x$ eliminates $y$;
+if $t_j$ are all other variables, then
+\[
+ R_x=\F[t_j/x:j][x,x^{-1}].
+\]
+The degree-zero part of $M_x$ is finitely generated over the displayed
+polynomial ring in $t_j/x$. Take a finite free resolution there by
+Hilbert's syzygy theorem \cite[Theorem 5.2.4]{boehm}. Extending by
+$x,x^{-1}$ gives a graded free resolution of $M_x$, since multiplication
+by $x$ identifies consecutive degrees.
+
+It follows that $P_M(-1)$ is, up to elements divisible by the required
+power of two, a signed sum of values $P_R(-1)$, which vanish because
+$P_R=1-z^2$. To spell out the descent, lift the first basis images of
+the localized resolution to homogeneous elements of $M$, multiplying
+all by one common power of $x$ to clear denominators. Use the
+corresponding shift of a finite free $R$-module. Its cokernel is
+$x$-power torsion, and its kernel localizes to the next syzygy
+(up to shift). Repeat with that kernel. At the last step both kernel
+and cokernel are $x$-power torsion. All modules are finite over a
+Noetherian ring, so vanishing upon localization implies annihilation
+by one power. This argument also covers $q'=0$: it does not require
+$x$ to be a non-zero-divisor in $R$.
+
+For the base, $e=0$ requires nothing; for $e=1$, modules over
+$\F[x]/(x^2)$ have finite length, giving a factor $1-z$. For $e=2$,
+put $R=\F[x,y]/(\Aa)$. Its localization at $x$ is
+$\mathbb F_4[x,x^{-1}]$, since $(y/x)^2+y/x+1=0$. The same argument
+now needs only a basis over $\mathbb F_4$. The torsion modules have
+finite length, since $R/(x)$ is finite dimensional. Each contributes
+a factor $(1-z)^2$; the free modules contribute zero at $-1$.
+\end{proof}
+
+By Lemmas~\ref{bit}--\ref{hil} and \eqref{index}, $2^{h+e}\mid D$.
+Since $r=2h+e+l$ and $w\ge h+l$, this implies $2^{r-w}\mid D$.
+
+\section{A second proof: a finite graded clock}\label{koszul}
+Here is an independent proof of Lemma~\ref{hil}. This version drives
+the formalization. It removes the need for the localized free
+resolution and exhibits the extra factor of two as an orbit of size
+three. As before, filter first by powers of $q$, so $qM=0$.
+The elimination of zero variables above is optional.
+
+Choose any matrix $B$ over $\F$ representing $q(t)=t\trp Bt$;
+it need not be symmetric. On the exterior algebra of $\F^r$ let
+$e_i$ be exterior multiplication and $a_i$ deletion of coordinate $i$.
+The $e_i$ commute in characteristic two and square to zero; likewise
+the $a_i$. The mixed relation is
+$a_i e_j+e_j a_i=\delta_{ij} I$. Set
+\[
+ L_i=a_i+\sum_j B_{ij} e_j,\quad
+ R_i=a_i+\sum_j B_{ji} e_j,\quad
+ L=\sum_i t_i L_i
+ \quad\text{on }N=M\otimes_{\F}\Lambda(\F^r).
+\]
+Then $L^2=qI=0$ on $N$. For the polynomial grading, $L$ has degree
+one and every exterior monomial has degree zero. We keep its exterior
+\emph{parity} separately. Put $W=\ker L/\Img L$. The identity
+$Le_i+e_i L=t_i I$ shows that every $t_i$ acts by zero on $W$.
+As $W$ is finitely generated, only finitely many of its graded parts
+are nonzero.
+
+For any degree-one square-zero differential, the same two short exact
+sequences as in \eqref{index} give $P_W(-1)=P_N(-1)$. Thus
+\begin{equation}\label{euler}
+  2^r\sum_j (-1)^j\dim W_j
+     = P_W(-1) = 2^r P_M(-1).
+\end{equation}
+This argument can even avoid syzygies for existence of the numerator.
+If only $s$ variables may act nontrivially on a graded module, multiply
+its series by $1-z$ using the kernel and cokernel of multiplication
+by one of these variables. Both resulting modules have at most $s-1$
+active variables. At $s=0$ there is finite length. Induct on $s$.
+No alternating sum of an infinite untreated series occurs.
+
+\paragraph{The finite dimension calculation.}
+Each $R_i$ is odd and commutes with every $L_j$. On each $W_j$
+they give an odd linear family $R(v)=\sum v_iR_i$ with
+$R(v)^2=q(v)I$, and the anticommutator of two such operators is the
+polar pairing times $I$. Exterior parity descends because $L$ is odd.
+
+For a hyperbolic plane take $U,V$ from a hyperbolic pair. In fact
+$U^2=0$ and $UV+VU=I$ suffice. Then $\ker U=\Img U$, a graded
+subspace of half the dimension which is stable under the orthogonal
+remainder. Repeat. A remaining anisotropic vector gives an odd
+involution swapping the two parity spaces, hence a factor two. For
+the anisotropic plane let its operators be $X,Y$. The same factor
+holds, but $T=XY$ preserves the even part and satisfies $T^2+T=I$.
+Consequently $T^3=I$ with no nonzero fixed vector. The even part
+has dimension $a$ with $3\mid 2^a-1$, so $a$ is even. This gives
+a factor four in all. Zero variables can be ignored. Hence
+$2^{h+e}$ divides each $\dim W_j$, proving the lemma by
+\eqref{euler}.
+
+\paragraph{A direct eight-step implementation.}
+For all negative signs use $B_{ij}=[j\le i]$.
+A single generator forces two and a pair forces four. For four
+generators, numbered $0,\ldots,3$, use $U=R_0+R_1+R_2$, $V=R_3$.
+The first two generators preserve $\ker U$, so the factor becomes
+eight. For an eight-generator block write it as $A_i,B_i$,
+$0\le i<4$, and take
+\[
+ U_i=A_i+\sum_{j\ne i}B_j,\quad V_i=A_i .
+\]
+All $U_i$ square to zero and commute; $U_iV_j+V_jU_i=\delta_{ij}I$.
+They commute with every unused generator. Four successive kernel
+restrictions give a factor sixteen, with the unused clock intact.
+This verifies the lower bounds in the table directly; note that a
+sum of four odd operators is still odd.
+
+\section{Signed permutation witnesses}
+Choose a totally singular subspace $U$ of dimension $w$. In a basis
+ending in a basis of $U$, write $q(x)=B_0(x,x)$ where $B_0$ is a
+bilinear form zero on $V\times U$, $V=\F^r$. This is possible by
+placing mixed coefficients involving $U$ in the \emph{row} indexed by
+$U$, never in its column; there is no pure $U$ part. On a free integral
+module with basis indexed by $V/U$ set
+\[
+ T_x e_{\bar y}=(-1)^{B_0(x,y)}e_{\overline{x+y}}.
+\]
+The sign is independent of the representative. Now
+$T_xT_y=(-1)^{B_0(x,y)}T_{x+y}$, giving \eqref{rels} on the
+original coordinate vectors. Direct sums give all allowed dimensions.
+This finishes Theorem~\ref{signs}. Comparing this witness with the
+stronger divisibility $2^{h+e}\mid D$ also shows $w=h+l$.
+
+\subsection*{The all-negative clock}
+When all signs in \eqref{rels} are negative write the associated
+form as $q_r^-$. Write $q_r^+$ for the form obtained by omitting
+the squares, retaining the mixed terms. Splitting off the first
+two basis vectors and adding their sum to each of the others yields
+\[
+ q^-_{r+2}\simeq \Aa\orth q^+_r,\qquad
+ q^+_{r+2}\simeq \Hh\orth q^-_r.
+\]
+Here $\Aa\orth\Uu\simeq\Hh\orth\Uu$: add the unary vector
+to each of the anisotropic pair. Also $\Aa\orth\Aa\simeq2\Hh$:
+the diagonal of two identical planes is a two-dimensional totally
+singular space. Splitting one hyperbolic plane off it leaves another
+nonzero singular direction in its orthogonal complement, which is
+nondegenerate. Thus eight steps add four hyperbolic planes. The
+initial cases, with $\phi(r)=r-w$, are
+\[
+\begin{array}{c|cccccccc}
+r&0&1&2&3&4&5&6&7\\ \hline
+q^-_r&0&\Uu&\Aa&\Aa+\Tt&\Aa+\Hh&2\Hh+\Uu&3\Hh&3\Hh+\Tt\\
+\phi(r)&0&1&2&2&3&3&3&3
+\end{array}
+\]
+with $\phi(r+8)=4+\phi(r)$. With $r=m-1$,
+$2^{\phi(r)}\mid D$ is precisely $m\le\rho(D)$.
+
+\section{Rectangular composition}
+Let $A_0,\ldots,A_r$ be the $n$-by-$D$ slices of a formula
+modulo eight, $r=m-1$. In the rest of this section matrices are over
+$\Zf$ unless noted otherwise. Write $A(y)=\sum y_i A_i$.
+Polarizing in the first input and cancelling two \emph{over the
+integers before reduction} gives
+\[
+ A(y)\trp A(y)=\left(\sum_i y_i^2\right)I_D.
+\]
+The coefficient identities are valid as polynomials: testing a
+quadratic form on basis vectors and sums of two basis vectors recovers
+all coefficients over any ring. Also $A_0\trp A_i$ for $i>0$ is
+alternating (skew with diagonal zero). The zero diagonal needs the
+mixed coefficient in the second input at a coordinate vector of the
+first, again cancelled from precision eight.
+
+When $n=D$, $A_0$ is orthogonal and changing output coordinates by
+$A_0\trp$ gives the identity slice followed by alternating $J_i$.
+Comparing the remaining coefficients gives
+$J_i^2=-I$ and $J_iJ_j+J_jJ_i=0$ for $i\ne j$. The preceding theorem
+and table prove necessity. Conversely the signed permutations
+constructed there are orthogonal over $\Z$, and their squares $-I$
+make them skew. Expanding
+\[
+ \big\| y_0x + \textstyle\sum_{i=1}^r y_i J_i x\big\|^2
+\]
+gives the integral formula.
+
+\subsection*{One extra output coordinate}
+Suppose $n=D+1$. The symmetric projector $P=I-A_0A_0\trp$ has
+trace one. Choose $k$ with $P_{kk}\ne0$ and let $e$ be its $k$-th
+column. Then $A_0\trp e=0$ and $e\trp e=P_{kk}$. The Gram
+determinant of the square matrix $[A_0\ e]$ is $P_{kk}$, a
+nonzero square modulo four, hence one. Thus
+$A_0A_0\trp+ee\trp=I$. For $i>0$ write
+\[
+ S_i=A_0\trp A_i,\qquad c_i=A_i\trp e .
+\]
+Each $S_i$ is alternating, and substitution of the decomposition
+of the identity in the slice products gives
+\begin{equation}\label{sectors}
+ S_i^2=c_i c_i\trp-I,\quad
+ S_i S_j+S_j S_i=c_i c_j\trp+c_j c_i\trp\qquad(i\ne j).
+\end{equation}
+
+\paragraph{The trace decides which completion to use.}
+Suppress $i$. The matrix $(Sc)c\trp=S^3+S$ is alternating,
+since $S^3=-S\trp S S$. If $c$ has a unit entry $c_k$, the $k$-th
+diagonal entry forces $(Sc)_k=0$, and the $k$-th row and column
+then give $Sc=0$. Apply $S^2$ to $c$ and use its unit entry to
+obtain $c\trp c=1$. Otherwise $c$ has only even entries and
+$cc\trp=0$. Reduction of the trace of $S^2$ modulo two distinguishes
+the two possibilities: the diagonal contributions in its expansion
+are zero and all other contributions occur in pairs. Consequently
+$c\trp c\equiv D\bmod 2$.
+
+For even $D$ all columns $c_i$ are even; all products $c_i c_j\trp$
+vanish. Equation~\eqref{sectors} is already the desired clock on
+$D$ coordinates. Append a zero output for sufficiency.
+
+For odd $D$ every column has a unit entry. For $i\ne j$ put
+$u=S_i c_j+S_j c_i$ and $d=c_i\trp c_j+c_j\trp c_i$.
+Equation~\eqref{sectors} and $S_i c_i=0$ give $S_i u=d c_i$.
+Left multiplication by $c_i\trp$ forces $d=0$. Also $c_i\trp u=0$
+by alternation. Thus $0=S_i^2u=-u$. The matrices
+\[
+ \begin{pmatrix}S_i & -c_i\\ c_i\trp & 0\end{pmatrix}
+\]
+therefore give the all-negative clock on $D+1$ coordinates.
+For sufficiency, set one first-input coordinate of the integral
+square formula to zero. If there are no extra slices ($m=1$),
+the formula is immediate in either parity. This finishes
+Theorem~\ref{main}.
+
+\section{Consequences and checks}
+For positive widths $D,m_1,\ldots,m_s$ the analogous multilinear
+problem with $D$ outputs is soluble modulo eight precisely when
+$\max m_i\le\rho(D)$: specialize all but one of the other inputs
+to a coordinate vector for necessity and iterate the integral
+bilinear constructions for sufficiency. The same argument with $D+1$
+outputs gives the limit $\rho(2\lceil D/2\rceil)$ by embedding the
+first input once, iterating at the even width and padding the output
+if needed. This does not classify arbitrary larger output lengths.
+
+The examples below are decisions for all input dimensions in the
+second slot, not exhaustive searches for formulas.
+\[
+\begin{array}{c|rrrrrrrr}
+D& 7& 8& 12& 15&16&24&32&64\\\hline
+n=D   &1&8&4&1&9&8&10&12\\
+n=D+1 &8&8&4&9&9&8&10&12
+\end{array}
+\]
+The obstruction is not just the order of a complex spin representation.
+At $r=2$ the polynomial $x^2+xy+y^2$ has no nontrivial binary zero.
+Replacing $\F$ with its quadratic extension would split the plane
+and discard the factor that excludes size two for two negative
+generators. This explains why the base field in Lemma~\ref{hil}
+is part of the test.
+
+
+\paragraph{Compact witnesses.}
+The algorithm needs no list of all permutations in full.
+If $k=r-w$, use a basis of $V/U$ and number its $2^k$ vectors by
+$k$-bit strings. A matrix is specified by two $k$-bit words
+$s_i,t_i$:
+\[
+ T_i e_x=(-1)^{t_i\cdot x}e_{x+s_i},\qquad
+ s_i\cdot t_i=s_i^{\rm sq},\qquad
+ s_i\cdot t_j+s_j\cdot t_i=b_{ij}.
+\]
+Here $s_i^{\rm sq}$ is the given square bit (denoted $s_i$ in
+Theorem~\ref{signs}); addition of strings is exclusive-or.
+For instance, the anisotropic pair $q=x^2+xy+y^2$ admits
+$(s_1,t_1)=(01,11)$, $(s_2,t_2)=(10,10)$. Both square tests and
+the mixed test give one. This is the smallest case in which
+forgetting the ground field loses a full factor of two.
+
+To check sharpness, a certificate contains the new basis giving
+the hyperbolic, anisotropic and zero pieces and the move words in
+the \emph{original} coordinates. Check independence and the quadratic
+and polar values in the split basis for necessity; check the two
+displayed bit equations for sufficiency. All checks are polynomial
+in $r$, even for exponentially large output dimension. The splitting
+itself only needs to try single basis vectors, pair sums and, if
+all such values are one, one triple sum. No search through subspaces
+is necessary.
+\clearpage
+\section*{Reproducing the result}
+\paragraph{Verification scope.}
+The accompanying \code{Rectangular.lean} is self-contained over
+Mathlib. Its \code{Rectangular.main} proves both parts of
+Theorem~\ref{main} for the literal integer arrays, including integral
+existence. Theorems \code{all\_multiples} and \code{extra\_multiples}
+cover any modulus divisible by eight. The formal proof uses the
+second method, Section~\ref{koszul}, specialized to the all-negative
+clock, and the column argument in \eqref{sectors}. The general
+sign theorem, the first proof of Lemma~\ref{hil} and the multilinear
+consequence are written mathematics, not claims of formalization.
+The numerical algorithm in the supplement is a separate witness
+generator and is not trusted by the formal proof.
+
+\begin{thebibliography}{9}
+\bibitem{hurwitz} A. Hurwitz, \emph{Über die Komposition der quadratischen
+Formen von beliebig vielen Variablen}, Nachr.\ Göttingen (1898), 309--316.
+\bibitem{radon} J. Radon, \emph{Lineare Scharen orthogonaler Matrizen},
+Abh.\ Math.\ Sem.\ Univ.\ Hamburg 1 (1922), 1--14.
+\bibitem{di} D. Dugger and D. C. Isaksen,
+\href{https://arxiv.org/abs/math/0407226}{\emph{Algebraic K-theory
+and sums-of-squares formulas}}, 2004 preprint, especially Theorem 1.1.
+\bibitem{el} A. Elduque, \href{https://doi.org/10.1016/S0024-3795(01)00568-7}{\emph{Composition of quadratic forms and the
+Hurwitz--Radon function in characteristic 2}}, Linear Algebra Appl.\
+348 (2002), 87--103.
+\bibitem{boehm} J. Böhm,
+\href{https://agag-jboehm.math.rptu.de/~boehm/lehre/17_CA/ca.pdf}{\emph{Computer Algebra}}, lecture notes, 2017, version of January 2020,
+Theorems 5.2.4 and 5.4.7.
+\bibitem{fe} felayerlatos, \href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/FourEight.pdf}{\emph{Two and three bits of the composition problem}}, 2026, research draft.
+\bibitem{dy} felayerlatos, \href{https://github.com/felayerlatos/open-math-agents/blob/c35b764019819d9e90a01add770783aa28dcf2ec/Dyadic.pdf}{\emph{How many squares survive at finite precision?}}, 2026, research draft.
+\end{thebibliography}
+\end{document}
