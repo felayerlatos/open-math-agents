@@ -1,0 +1,43 @@
+{
+  "version": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream_sha256": "aa0b53bcd35236a5b35528f259aa4078d0bf6807a06b9e7494e2ee447e505d51",
+  "prefix_sha256": "5b8df81056c4c9b1c3e85aea20d3b0492cb313a8825049bdede821d3b909b3f5",
+  "proof_sha256": "771dcdc7b6a7136913a385c22b069f1d3c868514687b4fcd8292328cf039655c",
+  "proof_bytes": 87680,
+  "steps": [
+    {
+      "name": "FormalConjectures/OpenQuantumProblems/35",
+      "exit": 0,
+      "seconds": 20.068,
+      "messages": []
+    },
+    {
+      "name": "Fifteen",
+      "exit": 0,
+      "seconds": 58.654,
+      "messages": []
+    },
+    {
+      "name": "Audit",
+      "exit": 0,
+      "seconds": 19.39,
+      "messages": [
+        "Fifteen.no_ame_15_3 : ¬OpenQuantumProblem35.ExistsAME 15 3",
+        "'Fifteen.Calc.exact_integer' depends on axioms: [propext]",
+        "'Fifteen.no_ame_15_3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'check_statement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "leanchecker",
+      "exit": 0,
+      "seconds": 53.283,
+      "messages": [
+        "replaying Fifteen"
+      ]
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,mathtools,microtype,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154F55}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\usepackage{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\AME}{\operatorname{AME}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Sg}{\mathfrak{S}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Fifteen qutrits \quad / \quad Three-copy obstruction}
+\fancyhead[R]{\small Research draft \quad 18 Dec 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries There is no absolutely maximally entangled\\[5pt] pure state of fifteen qutrits}\\[10pt]
+{\large A sixteen-term certificate from two kinds of three-copy tests}\\[8pt]
+{\small MathWorkbench \quad$\cdot$\quad felayerlatos \quad$\cdot$\quad
+AI-assisted research draft, 18 December 2026}
+\end{center}
+\begin{abstract}
+For a hypothetical pure state, we use the same linear functional on products
+of local permutations in two ways: on three identical copies and on two
+copies together with a conjugate copy. Twelve nonnegative quantities of the
+first kind and four of the second have a positive integer combination in
+which all 71 undetermined orbit values cancel. With seven-site marginals
+maximally mixed the result is $-775168/729$, a contradiction. No stabilizer,
+phase, sparsity, or symmetry assumption is made on the state. The only
+finite computation needed is an integer polynomial expansion, specified in
+full below. Lean~4 verifies the nonexistence result end to end. The
+explicit, though small, error tolerance is proved on paper.
+\end{abstract}
+
+\section{The problem and the two tests}
+An absolutely maximally entangled pure state of $n$ parties of dimension
+$q$ is a unit vector whose reductions to any $\lfloor n/2\rfloor$ parties
+are scalar identities. Smaller reductions then have the same property.
+The existence classification is Open Quantum Problem 35 \cite{problem}.
+Ordinary shadow bounds \cite{shadow} and obstructions specific to
+stabilizer states \cite{sanchez} do not in themselves address the general case here.
+
+\begin{theorem}\label{main}
+There is no $\AME(15,3)$. In fact, for every unit vector
+$\psi\in(\C^3)^{\otimes 15}$ some seven-site reduction satisfies
+\[
+ \left\|\rho_A-I/3^7\right\|_1\ \ge\
+ \frac{12112}{433177515114577047}.
+\]
+Here $\|\cdot\|_1$ is the sum of singular values, without a factor $1/2$.
+\end{theorem}
+
+The use of symmetric copies and positivity under partial transposition is
+part of the pure marginal hierarchy \cite{hier}. The three-copy orbit
+method and the simultaneous use of ordinary and mixed blocks have precedents
+in Mergen's recent work \cite{mergen}. We give direct positive operators,
+so neither completeness of the hierarchy nor an implementation of its
+block decomposition is required. The new calculation here is the explicit
+obstruction for $(15,3)$, not the general method. In particular the result
+is not an inference from a solver's numerical status.
+
+\clearpage
+\section{The permutation functional and its known values}
+
+Let $n=15$, $\rho=\ket{\psi}\bra{\psi}$, $r=(123)$ and $s=(12)$.
+At each site order the six permutations of the three copies as
+\[
+ (1,r,r^2;\ s,rs,r^2s).
+\]
+Write $U(g)$ for the permutation matrix acting on the three local factors
+by $g$ (so $U(g)U(h)=U(gh)$). Use commuting symbols
+$(x_0,x_1,x_2;y_0,y_1,y_2)$ in this order.
+Define a \emph{complex-linear} functional $\Lx$ on degree-$15$ monomials:
+replace each factor by its local permutation matrix, place the factors
+at the sites in uniformly random order, and take the mean of
+\[
+ \Re\Tr\!\left[\rho^{\otimes3}\ \bigotimes_{j=1}^{15} U(g_j)\right].
+ \tag{1}
+\]
+The real part is taken on each monomial, not on complex coefficients.
+Equivalently average the expectations for $\psi$ and $\bar\psi$, since
+all the permutation matrices are real. In particular, a positive operator
+before averaging gives a nonnegative value. Permuting the \emph{sites}
+here does not require a permutation-invariant state.
+
+Global left and right multiplication of all $g_j$ by common permutations
+preserves (1), as does simultaneous inversion. The first two operations
+act by a group of order $36$ (the center of $\Sg_3$ is trivial). Inversion
+is not among these operations: an element fixing the identity would have
+to be conjugation, whereas inversion is not an automorphism. It normalizes
+the group and doubles the order to $72$. All operations preserve or
+exchange the two parity classes. As $2(3!)^2=72$, any reordering within
+either triple, and interchange of the triples, is allowed.
+
+\begin{lemma}\label{remove}
+Sort the two triples of exponents as $(a,b,c)$ and $(d,e,f)$ in increasing
+order. If $c+f\ge8$, put $k=\max(c-a-b,f-d-e)$. Under the AME assumption
+the monomial has value $3^{k-15}$.
+\end{lemma}
+\begin{proof}
+Make $c$ the multiplicity of $1$ and $f$ that of $s$. Both fix copy 3.
+On those $c+f$ sites the ket and bra of copy 3 contract directly; after
+tracing them out the remaining matrix for that copy is the reduction
+on $m=15-c-f\le7$ sites. Substitute $3^{-m}I$. This simply deletes 3
+from the cycle notation of every permutation. The two 3-cycles and $s$
+leave a swap, and the other three permutations leave the identity.
+The remaining two-copy contraction is $\Tr(\rho_B^2)$ on the $t=a+b+f$
+swapped sites, hence $3^{-\min(t,15-t)}$ by purity and maximal mixing.
+Now $15-m-\min(t,15-t)=\max(c-a-b,f-d-e)$.
+\end{proof}
+This reasoning is also valid for $m=0$. It uses marginal information
+only once on a single copy, then once on the two-copy swap.
+
+\clearpage
+\section{A positivity rule and its two realizations}
+
+Call a $2\times2$ array of local operators $C=(C_{ij})_{0\le i,j\le1}$
+positive in block form if $C_{ij}=L_i L_j^*$ with a common domain for both
+maps. For $0\le2i\le h$ define the following commuting polynomials in the
+corresponding local symbols:
+\begin{align*}
+ \Delta(C)&=C_{00}C_{11}-C_{01}C_{10},\\
+ D_{h,i}(C)&=\binom hi C_{00}^{h-2i}\sum_{t=0}^{i}
+   \binom it\binom{h-i}{i-t}
+   (C_{00}C_{11})^t(C_{01}C_{10})^{i-t}.
+\end{align*}
+The empty expression $D_{0,0}$ is 1. Multiplication uses \emph{different}
+sites throughout, not composition at one site.
+
+\begin{lemma}\label{pos}
+Suppose $P,Q$ are positive semidefinite at a single site and $C$ is positive
+in block form, all expressed as linear combinations of the six operators.
+Then for $a+b+2d+h=15$ the functional is nonnegative on
+\[
+ P^aQ^b\Delta(C)^d D_{h,i}(C).
+ \tag{2}
+\]
+The same conclusion holds if the local operators used to verify positivity
+are the partial transposes of those specified by the symbols, transposing
+the third factor at every site.
+\end{lemma}
+\begin{proof}
+On two sites use $(L_0\otimes L_1-L_1\otimes L_0)$ times its adjoint.
+Commuting the site labels under the averaging gives $2\Delta(C)$.
+On $h$ sites sum $\bigotimes_j L_{u_j}$ over binary strings $u$ of weight
+$i$, and multiply the sum by its adjoint. For two such strings with $t$
+common ones the four entry counts are $(h-2i+t,i-t,i-t,t)$; this gives
+exactly $D_{h,i}$. Tensor all these positive operators on disjoint sites
+and apply (1). In the second version move the transpose to the state
+under the trace. It turns $\rho^{\otimes3}$ into
+$\rho\otimes\rho\otimes\bar\rho$, still positive, and likewise for the
+conjugate state. We never assume that partial transpose preserves
+positivity for an arbitrary operator.
+\end{proof}
+
+\paragraph{Ordinary rows (U).}
+For $\omega=\exp(2\pi\mathrm{i}/3)$ write
+$X_j=\sum_{t=0}^2\omega^{jt}x_t$ and $Y_j=\sum_{t=0}^2\omega^{jt}y_t$.
+Take
+\[
+ P=X_0+Y_0,\quad Q=X_0-Y_0,\qquad
+ C=\begin{pmatrix} X_1&Y_1\\Y_2&X_2\end{pmatrix}.
+ \tag{3}
+\]
+$P,Q$ are six times the trivial and sign projectors. The operator $X_1/3$
+is an orthogonal projection $E$ by the cyclic Fourier identities. Set
+$L_0=\sqrt3 E$ and $L_1=U(s)L_0$. This gives (3) since $srs=r^{-1}$.
+
+\clearpage
+\paragraph{Mixed rows (M).}
+Use the partial transpose version of Lemma~\ref{pos}, with symbols
+\begin{align*}
+ P&=4(x_0+y_0)-(y_1+y_2)-(x_1+x_2),\\
+ Q&=2(x_0-y_0)-(y_1+y_2)+(x_1+x_2),&
+ C&=\begin{pmatrix}y_1&x_1\\x_2&y_2\end{pmatrix}.
+ \tag{4}
+\end{align*}
+To verify this, let $S=U(s)$ and take
+$L_0 v=\sum_{j=0}^2\ket j\otimes v\otimes\ket j$ and $L_1=SL_0$.
+The partial transpose of $U((13))$ is $L_0L_0^*$; multiplying on either
+side by $S$ commutes with this transposition and gives the other entries
+of (4). Moreover $L_i^*L_i=3I$, $L_0^*L_1=L_1^*L_0=I$.
+For $\sigma=\pm1$, the map $T_\sigma=L_0+\sigma L_1$ has range in the
+$\sigma$-eigenspace of $S$ and $T_\sigma^*T_\sigma=2(3+\sigma)I$.
+Thus $(3+\sigma)(I+\sigma S)-T_\sigma T_\sigma^*$ is nonnegative,
+as required for $P$ and $Q$ respectively.
+
+\section{The certificate}
+For each row let $B_j$ be (2) with the indicated realization. Define
+$F=\sum_j w_j(B_j+\overline{B_j})$, conjugating only the coefficients.
+It follows from Lemma~\ref{pos} and reality on monomials that
+$\Lx(F)\ge0$ for \emph{every} pure state.
+\begin{center}
+\small
+\begin{tabular}{crrrrrr@{\qquad}crrrrrr}
+\toprule
+ & $a$ & $b$ & $d$ & $h$ & $i$ & $w_j$ &
+ & $a$ & $b$ & $d$ & $h$ & $i$ & $w_j$ \\
+\midrule
+U&1&14&0&0&0&23160    &U&1&9&0&5&1&2602600\\
+U&0&13&1&0&0&511168   &U&0&8&1&5&1&30654624\\
+U&1&12&0&2&1&139048   &U&0&9&0&6&0&50618568\\
+U&0&11&1&2&1&3682224  &U&0&7&0&8&1&10100376\\
+U&0&12&0&3&0&1511328  &M&0&3&0&12&5&8078616\\
+U&0&10&1&3&0&53941888 &M&0&1&1&12&6&17671446\\
+U&1&10&0&4&2&344344   &M&0&2&0&13&6&2677374\\
+U&0&9&1&4&2&5205200   &M&1&0&0&14&7&244215\\
+\bottomrule
+\end{tabular}
+\end{center}
+No roots of unity are needed for the expansion. Set
+\[
+ D=x_0^2+x_1^2+x_2^2-x_0x_1-x_1x_2-x_2x_0,\quad E=D(y),\quad
+ W=\prod_{j=0}^2(3x_j-X_0).
+\]
+Then $D=X_1X_2$, $E=Y_1Y_2$ and $W=X_1^3+X_2^3$. For a U row replace
+$\Delta$ by $D-E$, the two paired products by $D,E$, and the remaining
+$C_{00}^{h-2i}$ by $2,W,W^2-2D^3$ for $h-2i=0,3,6$, respectively.
+This computes $B_j+\overline{B_j}$ directly. For M rows simply double (2).
+
+\clearpage
+\section{Verification and stability}
+For each monomial of $F$ sort the two triples separately and then put the
+lexicographically smaller triple first. Add the coefficients with the same
+resulting key $K=(a,b,c;d,e,f)$ to obtain $T_K$. Ordinary polynomial
+multiplication, with no divisions, gives the following certificate:
+\begin{enumerate}
+\item Of the $\binom{20}{5}=15504$ monomials there are 448 keys. The 71 keys
+with $c+f<8$ each have $T_K=0$.
+\item For the other 377 keys let $S_k$ be the sum of $T_K$ with
+$\max(c-a-b,f-d-e)=k$. The list in order $k=1,\ldots,15$ is
+\end{enumerate}
+\begin{center}\small
+\begin{tabular}{rr@{\quad}rr@{\quad}rr}
+\toprule
+$k$& $S_k$ & $k$& $S_k$ & $k$& $S_k$\\
+\midrule
+1&143041038240672&6&$-850751355518064$&11&28432986845760\\
+2&$-415168339425840$&7&806027538210336&12&$-5698898674560$\\
+3&572069076362784&8&$-548832429261792$&13&784138651776\\
+4&$-549583319821536$&9&274935553978176&14&$-66427401456$\\
+5&670480228113696&10&$-102660273673776$&15&2616655104\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{ame15\_exact.py} verifies the cancellations by
+integer convolution. Its input is only the two row tables and the displayed
+formulas. One can instead use any six-variable polynomial ring over
+$\mathbb Z$. There is no multinomial factor at the sorting step: averaging
+over placements was already built into $\Lx$. Lemma~\ref{remove} gives
+\[
+ 0\le\Lx(F)=3^{-15}\sum_{k=1}^{15}3^kS_k
+ =-\frac{15257631744}{3^{15}}=-\frac{775168}{729}.
+\]
+This is the required contradiction.
+
+For the quantitative assertion put
+$\eps=\max_{|A|=7}\|\rho_A-3^{-7}I\|_1$.
+Every smaller reduction has the analogous error at most $\eps$ by trace
+norm contractivity. In Lemma~\ref{remove}, replacing the first reduced
+matrix by the maximally mixed one costs at most $\eps$: the other two
+copies have trace norm one and the remaining wiring is a permutation
+unitary on the open legs. For the swap, the purity error of the smaller
+side is $\Tr((\rho_B-I/3^{|B|})\rho_B)\le\eps$; use the complement
+if necessary. Thus each determined key differs from its assigned value by
+at most $2\eps$, and the pure-identity key is exact. Integer expansion gives
+$\sum_{K:f<15}|T_K|=19014650869226976$. Dividing $775168/729$ by twice
+this sum proves Theorem~\ref{main}.
+
+\clearpage
+\section{Scope and reproduction}
+Real parts of permutation moments do not turn a state into a classical
+mixture. We allow arbitrary complex phases. This result does not settle
+the eleven-qutrit case or classify all dimensions.
+
+\paragraph{How the rows were found.}
+Form the ordinary and mixed diagonal tests (2) as affine forms in
+the \emph{same} 71 undetermined orbit coordinates. Search for nonnegative
+weights eliminating these coordinates and making the constant negative.
+A numerical linear program selected candidate rows. We solved the
+selected dependency over the rationals. Neither the proof nor its
+verification requires trusting the optimizer.
+
+\paragraph{A minimal reimplementation.}
+Use a dictionary from six-tuples to integers. Products add exponent
+vectors and accumulate coefficient products. After constructing $F$ as
+on page 4, the verification is:
+\begin{verbatim}
+T = zero_dictionary()
+for (exponents, weight) in F:
+    A, B = sorted([sorted(exponents[:3]), sorted(exponents[3:])])
+    T[tuple(A + B)] += weight
+z = 0
+for (a,b,c,d,e,f), weight in T.items():
+    if c+f < 8:
+        assert weight == 0
+    else:
+        z += weight * 3**max(c-a-b, f-d-e)
+assert z == -15257631744
+\end{verbatim}
+The Lean 4.33.1 theorem \texttt{Fifteen.no\_ame\_15\_3} negates
+\texttt{OpenQuantumProblem35.ExistsAME 15 3}, including the integer check.
+The research, code, formalization and text used Codex
+(\texttt{gpt-6.3-astra}, persistent). No peer review or priority is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{problem} Open Quantum Problems, \href{https://openquantumproblems.com/p/E14}{E14: Absolutely maximally entangled states} (OQP 35).
+\bibitem{shadow} F. Huber, C. Eltschka, J. Siewert and O. G\"uhne,
+\emph{Bounds on absolutely maximally entangled states from shadow inequalities, and the quantum MacWilliams identity}, \href{https://arxiv.org/abs/1708.06298}{arXiv:1708.06298}.
+\bibitem{sanchez} B. Sanchez, \href{https://doi.org/10.5281/zenodo.24603361}{\emph{Exact Bounds and Graph-State Constructions for Qutrit Stabilizer Codes and Stabilizer AME States}}, preprint (2026).
+\bibitem{hier} X.-D. Yu, T. Simnacher, N. Wyderka, H. C. Nguyen and O. G\"uhne,
+\emph{A complete hierarchy for the pure state marginal problem in quantum mechanics},
+\href{https://doi.org/10.1038/s41467-020-20799-5}{Nature Communications 12, 1012 (2021)}.
+\bibitem{mergen} G. Mergen, \href{https://www.gokhanmergen.com/agentic-information-theory/papers/ame-states-invariant-barriers.html}{\emph{Exact Two-Copy Collapse and Three-Copy Schur--Weyl and Walled-Brauer Bounds for Absolutely Maximally Entangled States}}, Agentic Information Theory, note preprint, Dec.\ 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
